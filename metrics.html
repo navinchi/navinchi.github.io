@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="content-security-policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-c9MIuwPapYCFxEurXt4vQy8p/hnFo7mpa9V+j2ZU0uM=' https://www.googletagmanager.com/gtag/js; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>アクセス解析</title></head><body><script>(function installMeter(id) {
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="content-security-policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-ndkVoZWqzJTi6pS4nDhlmWBbW8FC/DQ4TsB5kPgzHcE=' https://www.googletagmanager.com/gtag/js; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>アクセス解析</title></head><body><script>(function installMeter(id) {
   const origin = 'https://navinchi.github.io';
   if (parent === window || location.href !== origin + '/metrics.html') return;
   const pages = {
@@ -12,7 +12,8 @@
     updates: ['/updates/', '更新履歴']
   };
   const actions = new Set(['search_started', 'zero_results', 'result_opened',
-    'card_view', 'card_swipe_save', 'card_swipe_next', 'comparison_opened', 'official_link_clicked']);
+    'card_view', 'card_swipe_save', 'card_swipe_next', 'comparison_opened', 'official_link_clicked',
+    'info_correct', 'info_incorrect']);
   const queue = [];
   function gtag() { queue.push(arguments); }
   let active = false;
