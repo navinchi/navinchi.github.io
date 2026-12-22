@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="content-security-policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-ndkVoZWqzJTi6pS4nDhlmWBbW8FC/DQ4TsB5kPgzHcE=' https://www.googletagmanager.com/gtag/js; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>アクセス解析</title></head><body><script>(function installMeter(id) {
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="content-security-policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-YtjX8GcLIv5rNxVSsomRLegEale5bxE5EptFzKqkgAY=' https://www.googletagmanager.com/gtag/js; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; img-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>アクセス解析</title></head><body><script>(function installMeter(id) {
   const origin = 'https://navinchi.github.io';
   if (parent === window || location.href !== origin + '/metrics.html') return;
   const pages = {
@@ -17,6 +17,8 @@
   const queue = [];
   function gtag() { queue.push(arguments); }
   let active = false;
+  const tabs = new Set(['home', 'search', 'saved']);
+  let tabSession = false;
   window.addEventListener('message', event => {
     if (event.source !== parent || event.origin !== origin || typeof event.data !== 'string') return;
     try {
@@ -25,10 +27,16 @@
     const key = event.data;
     if (active) {
       if (actions.has(key)) gtag('event', key);
+      else if (tabSession && tabs.has(key)) {
+        const [path, title] = pages[key];
+        gtag('set', { page_location: origin + path, page_title: title, page_referrer: '' });
+        gtag('event', 'page_view');
+      }
       return;
     }
     if (!Object.hasOwn(pages, key)) return;
     active = true;
+    tabSession = tabs.has(key);
     const [path, title] = pages[key];
     window.dataLayer = queue;
     gtag('consent', 'default', {

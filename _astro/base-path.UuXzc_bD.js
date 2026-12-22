@@ -1,1 +1,0 @@
-var e=`/`.replace(/\/$/,``);function t(t){if(!t.startsWith(`/`)||t.startsWith(`//`)||/[\\\r\n]/.test(t))throw Error(`Expected a local absolute path`);return e+t}export{t as n,e as t};
