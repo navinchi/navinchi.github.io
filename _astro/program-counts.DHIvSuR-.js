@@ -1,0 +1,1 @@
+import{t as e}from"./react.DSfmxFZS.js";var t=e(),n={},r=new Set;function i(e,t){n[e]=t;for(let n of r)n(e,t)}function a(e=!0){let[n,r]=(0,t.useState)(!1),[i,a]=(0,t.useState)({});return(0,t.useEffect)(()=>{},[e]),{active:n,summaries:i}}export{a as n,i as t};

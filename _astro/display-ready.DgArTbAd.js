@@ -1,0 +1,1 @@
+import{t as e}from"./react.DSfmxFZS.js";var t=e();function n(e){(0,t.useLayoutEffect)(()=>{document.querySelector(`astro-island[component-export="`+e+`"]`)?.setAttribute(`data-display-ready`,``)},[e])}export{n as t};
